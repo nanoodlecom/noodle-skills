@@ -2,66 +2,122 @@
   "v": 1,
   "nodes": [
     {
+      "id": "start",
+      "type": "comment",
+      "name": "Start here",
+      "x": 40,
+      "y": -320,
+      "w": 350,
+      "fields": {
+        "text": "Choose a photo in Image. If you have writing rules, paste them in Style guide. Run once, then check each detail against the picture before publishing the alt text."
+      }
+    },
+    {
       "id": "n1",
       "type": "upload",
       "name": "Image",
-      "x": 60,
-      "y": 120,
+      "x": 40,
+      "y": 30,
       "fields": {},
-      "w": 220
+      "w": 310
     },
     {
       "id": "n2",
       "type": "text",
       "name": "Alt rules",
-      "x": 60,
-      "y": 320,
+      "x": 40,
+      "y": 510,
       "fields": {
         "text": "Write image metadata as JSON with two keys: alt_125char (alt text under 125 characters: subject, action, any visible text) and numbered_caption (a one-sentence figure caption). Reply with only the JSON."
       },
-      "w": 240
+      "w": 310
     },
     {
       "id": "n3",
       "type": "text",
       "name": "Style guide",
-      "x": 60,
-      "y": 520,
+      "x": 40,
+      "y": 990,
       "fields": {
         "text": "(no house style guide — use plain, neutral wording)"
       },
-      "w": 240
+      "w": 310
     },
     {
       "id": "n4",
       "type": "join",
-      "x": 360,
-      "y": 420,
+      "x": 455,
+      "y": 30,
       "fields": {
         "sep": "\n\n"
       },
-      "w": 160
+      "w": 310,
+      "name": "Combine inputs"
     },
     {
       "id": "n5",
       "type": "vision",
       "name": "Alt text",
-      "x": 620,
-      "y": 160,
+      "x": 870,
+      "y": 30,
       "fields": {
         "model": "gemini-2.5-flash-lite",
         "q": "Describe this image."
       },
-      "w": 250
+      "w": 310
     }
   ],
   "links": [
-    { "id": "l1", "from": { "node": "n1", "port": "image" }, "to": { "node": "n5", "port": "image" } },
-    { "id": "l2", "from": { "node": "n2", "port": "text" }, "to": { "node": "n4", "port": "a" } },
-    { "id": "l3", "from": { "node": "n3", "port": "text" }, "to": { "node": "n4", "port": "b" } },
-    { "id": "l4", "from": { "node": "n4", "port": "text" }, "to": { "node": "n5", "port": "q" } }
+    {
+      "id": "l1",
+      "from": {
+        "node": "n1",
+        "port": "image"
+      },
+      "to": {
+        "node": "n5",
+        "port": "image"
+      }
+    },
+    {
+      "id": "l2",
+      "from": {
+        "node": "n2",
+        "port": "text"
+      },
+      "to": {
+        "node": "n4",
+        "port": "a"
+      }
+    },
+    {
+      "id": "l3",
+      "from": {
+        "node": "n3",
+        "port": "text"
+      },
+      "to": {
+        "node": "n4",
+        "port": "b"
+      }
+    },
+    {
+      "id": "l4",
+      "from": {
+        "node": "n4",
+        "port": "text"
+      },
+      "to": {
+        "node": "n5",
+        "port": "q"
+      }
+    }
   ],
   "nid": 6,
   "lid": 5,
-  "view": { "panX": 40, "panY": 60, "scale": 1 }
+  "view": {
+    "panX": 40,
+    "panY": 60,
+    "scale": 1
+  }
 }

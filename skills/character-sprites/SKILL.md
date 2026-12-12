@@ -13,21 +13,43 @@ One right-facing humanoid, eight frames each for idle, walk, punch and jump. Lef
 
 Prefer simple readable silhouettes without held weapons, wings, trailing cloth or disconnected accessories. Magenta and nearby pink/purple hues are reserved for background removal. If these colors are essential to the requested character, adapt the matte/extraction first; do not silently change their design.
 
-Requires Node 22.23.5+, 24.22.3+, or 26.13.1+, nanoodle CLI >=0.4, ffmpeg/ffprobe and `NANOGPT_API_KEY` in the environment. Description and reference images go to NanoGPT; extraction, animation and preview run locally. Never print credentials or distribute raw CLI summaries containing account information.
+## Try a saved character first
+
+Start in `skills/character-sprites` with Node 22.23.5+, 24.22.3+ or 26.13.1+ and
+FFmpeg, including ffprobe. Python 3 serves the preview. This exercise uses local
+files and needs no provider account.
+
+```sh
+node scripts/rig.mjs examples/courier-fox/run.json ./fox-pack
+python3 -m http.server 8080 --bind 127.0.0.1 --directory ./fox-pack
+```
+
+Open [the preview](http://127.0.0.1:8080/preview.html). Use the arrow keys to
+walk, Space to attack and the frame control to inspect foot placement. Stop
+the server with Ctrl+C. Use a new output folder for another build.
+
+Compare the [reference](examples/courier-fox/reference.jpg) with the
+[parts](examples/courier-fox/parts.webp) from [Nano Maxi’s original run](https://subnano.ai/@nano_maxi/a-game-hero-for-24-cents-of-nano-tail-sold-separately-nanoodles-character-sprites).
+The tail disappeared from the parts sheet, so it is missing in all 32 frames.
+Check the torso, silhouette and costume before adjusting pivots. To try a new
+drawing, [open the fox in Nanoodle](https://nanoodle.com/#field=fox-parts).
 
 ## Generate
 
-Run from this skill directory, substituting the requested description:
+To create new pictures, install the Nanoodle CLI (0.4 or newer) and set
+`NANOGPT_API_KEY` in the environment. The description and reference go to
+NanoGPT. Keep credentials and raw CLI summaries containing account details
+private. Run from this skill directory with the requested description.
 
 ```sh
 npx nanoodle run workflows/character-rig.noodle-graph.json \
   --input 'Character=A compact furnace knight with an ivory helmet, amber visor, navy armor, short red scarf, brass gauntlets and heavy boots. Outlined 2D platformer art. No weapon or wings.' \
   --out ./character-raw --timeout 360000 --json > run.json
 node scripts/rig.mjs run.json ./character-pack
-python3 -m http.server 8080 --directory ./character-pack
+python3 -m http.server 8080 --bind 127.0.0.1 --directory ./character-pack
 ```
 
-Open `http://localhost:8080/preview.html`. Any static server works. The workflow uses one text call and two image calls. The tested Muse reference and parts calls cost $0.01 each; future pricing and latency can differ. Report actual run costs and targeted retries separately. Do not start duplicate requests while an earlier request is still running.
+Open `http://127.0.0.1:8080/preview.html`. Any static server works. The workflow uses one text call and two image calls. The tested Muse reference and parts calls cost $0.01 each; future pricing and latency can differ. Report actual run costs and targeted retries separately. Do not start duplicate requests while an earlier request is still running.
 
 ## Inputs
 

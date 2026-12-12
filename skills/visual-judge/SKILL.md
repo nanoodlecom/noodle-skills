@@ -95,8 +95,8 @@ mkdir -p ~/noodles && cp workflows/visual-judge.noodle-graph.json ~/noodles/visu
 claude mcp add nanoodle -- npx nanoodle-mcp --graphs ~/noodles
 ```
 
-## Cost
+## Cost and review
 
-Each run costs about **$0.01** in NanoGPT credit (one `openai/gpt-5.4-mini` vision call
-plus one `zai-org/glm-5.2` judge call at temperature 0). Runs spend real credit — tell the
-user before running repeatedly.
+The vision call and the text review both use NanoGPT credit. Check the
+current rate before running. Verify any reported differences directly on the
+screenshot, especially small text and positions.

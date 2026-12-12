@@ -18,32 +18,39 @@ agent supplies the inputs and hands back the outputs.
 > Agent speaks MCP rather than skills? Use
 > [nanoodle-mcp](https://github.com/nanoodlecom/nanoodle-mcp).
 
-> **These skills spend real money.** Every run bills your NanoGPT balance — cents per run,
-> but real cents. Each SKILL.md carries an honest per-run ballpark, and agents are told to
-> mention cost before running repeatedly.
+Opening a file or inspecting a graph makes no model requests. Each skill
+below uses NanoGPT credit when it runs. Review the inputs and prices first.
 
-## The skills
+## Try a poster
 
-| Skill | What it does | Inputs | Output | Cost / run (approx.) |
-|-------|--------------|--------|--------|----------------------|
-| [poster-generator](skills/poster-generator/) | One-line idea → LLM prompt-writer → poster image | `Idea` | `Poster.<ext>` | ~$0.04 |
-| [photo-restyler](skills/photo-restyler/) | Photo + plain-English instruction → restyled image | `Photo` (file), `Style` | `Restyled.<ext>` | ~$0.04 |
-| [jingle-maker](skills/jingle-maker/) | Brief → lyrics LLM + style LLM → sung ~30s track | `Brief` | `Jingle.<ext>` | ~$0.05–0.10 |
-| [narrated-poem](skills/narrated-poem/) | Picture → vision → four-line poem → spoken audio | `Picture` (file) | `Narration.<ext>` | ~$0.01 |
-| [video-teaser](skills/video-teaser/) | One-liner → shot-description LLM → 5s video clip | `Tagline` | `Teaser.<ext>` | ~$0.06 |
+From a checkout of this repository, inspect the workflow without a key.
 
-### For coding agents
+```bash
+npx nanoodle inspect skills/poster-generator/workflows/poster.noodle-graph.json
+```
 
-| Skill | What it does | Inputs | Output | Cost / run (approx.) |
-|-------|--------------|--------|--------|----------------------|
-| [alt-text-writer](skills/alt-text-writer/) | Vision model reads the actual pixels → alt text + caption JSON | `Image` (file) | `Alt text` (text) | <$0.01 |
-| [visual-judge](skills/visual-judge/) | Screenshot vs written spec → neutral describe → pass/fail JSON verdict | `Screenshot` (file), `Spec` | `Verdict` (text) | ~$0.01 |
-| [ui-mockup](skills/ui-mockup/) | Feature sentence + style guide → screenshot-style mockup render | `Feature` | `Mockup.<ext>` | ~$0.04 |
-| [pr-describer](skills/pr-describer/) | Diff → draft → in-graph audit → final PR description | `Diff` (file) | `Final PR body` (text) | ~$0.01 |
-| [og-card-maker](skills/og-card-maker/) | Post/release line → house-style 1200×630 card + honest alt text | `Post` | `Hero.<ext>`, `AltText` (text) | ~$0.05 |
+Find `Idea` and `Poster` in the output. [The poster guide](skills/poster-generator/SKILL.md)
+shows the paid command. Change the location or time of day, then check that
+the image reflects your brief.
 
-Costs are ballparks from the NanoGPT catalog at the time of writing; the CLI prints the
-actual metered cost (and remaining balance) after every run.
+## Choose a skill
+
+| Task | Input to change | Result to check |
+| --- | --- | --- |
+| [Design a poster](skills/poster-generator/) | `Idea` | Check the subject, lighting and any lettering in `Poster`. |
+| [Restyle a photo](skills/photo-restyler/) | `Photo` and `Style` | Compare the face and composition in `Restyled` with the original. |
+| [Write and sing a jingle](skills/jingle-maker/) | `Brief` | Listen to `Jingle` for the exact hook. Measure the actual duration. |
+| [Narrate a poem](skills/narrated-poem/) | `Picture` | Listen for details in `Narration` that are actually visible. |
+| [Make a short video](skills/video-teaser/) | `Tagline` | Check the movement and last frame in `Teaser`. |
+| [Animate a character](skills/character-sprites/) | `Character` | Inspect the parts and joints in the generated animation atlas. |
+| [Draft alt text](skills/alt-text-writer/) | `Image` | Compare `Alt text` with the visible text and objects. |
+| [Review a screenshot](skills/visual-judge/) | `Screenshot` and `Spec` | Confirm any differences in `Verdict` yourself. |
+| [Mock up an interface](skills/ui-mockup/) | `Feature` | Check the controls and labels in `Mockup`. |
+| [Describe a pull request](skills/pr-describer/) | `Diff` | Verify each claim in `Final PR body` against the code. |
+| [Make a social card](skills/og-card-maker/) | `Post` | Check the crop and spelling in `Hero` and the caption in `AltText`. |
+
+The individual guides give price examples. The CLI reports the cost providers
+return for a run. A missing price can leave the total incomplete.
 
 ## Install
 

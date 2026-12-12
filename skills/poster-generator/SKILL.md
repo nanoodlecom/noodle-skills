@@ -62,8 +62,9 @@ npx nanoodle inspect workflows/poster.noodle-graph.json
 - With `--json`, the path is in `outputs.Poster` (and cost/balance in the same object).
 - The CLI also prints total cost (and remaining balance when the API reports it) to stderr.
 
-## Cost
+## Cost and review
 
-Each run costs about **$0.04** in NanoGPT credit (the image step, `nano-banana-2-lite`,
-dominates; the LLM prompt-writing step is a fraction of a cent). Runs spend real credit —
-tell the user before running repeatedly.
+NanoGPT listed `nano-banana-2-fast` at $0.045 for one 2K image on 12 December
+2026. The prompt writer adds a variable text charge. Check the current price
+before running and report the actual cost from the result. Inspect any lettering
+and compare the image with the original brief before presenting it.

@@ -2,43 +2,78 @@
   "v": 1,
   "nodes": [
     {
+      "id": "start",
+      "type": "comment",
+      "name": "Start here",
+      "x": 40,
+      "y": -320,
+      "w": 350,
+      "fields": {
+        "text": "Choose a photo you can share with the model. Change one detail in Style, such as the season. Compare the result with your photo to see what else changed."
+      }
+    },
+    {
       "id": "n1",
       "type": "upload",
       "name": "Photo",
-      "x": 60,
-      "y": 80,
+      "x": 40,
+      "y": 30,
       "fields": {},
-      "w": 220
+      "w": 310
     },
     {
       "id": "n2",
       "type": "text",
       "name": "Style",
-      "x": 60,
-      "y": 300,
+      "x": 40,
+      "y": 510,
       "fields": {
         "text": "make it look like a vintage 1970s film photograph — warm faded colors, soft grain, slight vignette"
       },
-      "w": 220
+      "w": 310
     },
     {
       "id": "n3",
       "type": "edit",
       "name": "Restyled",
-      "x": 400,
-      "y": 150,
+      "x": 455,
+      "y": 30,
       "fields": {
-        "model": "nano-banana-2-lite",
+        "model": "nano-banana-edit",
         "size": "auto"
       },
-      "w": 250
+      "w": 310
     }
   ],
   "links": [
-    { "id": "l1", "from": { "node": "n1", "port": "image" }, "to": { "node": "n3", "port": "image" } },
-    { "id": "l2", "from": { "node": "n2", "port": "text" }, "to": { "node": "n3", "port": "prompt" } }
+    {
+      "id": "l1",
+      "from": {
+        "node": "n1",
+        "port": "image"
+      },
+      "to": {
+        "node": "n3",
+        "port": "image"
+      }
+    },
+    {
+      "id": "l2",
+      "from": {
+        "node": "n2",
+        "port": "text"
+      },
+      "to": {
+        "node": "n3",
+        "port": "prompt"
+      }
+    }
   ],
   "nid": 4,
   "lid": 3,
-  "view": { "panX": 40, "panY": 40, "scale": 1 }
+  "view": {
+    "panX": 40,
+    "panY": 40,
+    "scale": 1
+  }
 }

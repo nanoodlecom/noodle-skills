@@ -118,7 +118,8 @@ const SKILLS = [
       const imgReq = srv.of("POST /v1/images/generations")[0];
       assert.ok(imgReq, "run must call the image endpoint");
       assert.equal(imgReq.json.prompt, POSTER_PROMPT);
-      assert.equal(imgReq.json.model, "nano-banana-2-lite");
+      assert.equal(imgReq.json.model, "nano-banana-2-fast");
+      assert.equal(imgReq.json.size, "2k");
     },
   },
   {
@@ -133,7 +134,8 @@ const SKILLS = [
       const imgReq = srv.of("POST /v1/images/generations")[0];
       assert.ok(imgReq, "run must call the image endpoint");
       assert.equal(imgReq.headers.authorization, "Bearer test-key");
-      assert.equal(imgReq.json.model, "nano-banana-2-lite");
+      assert.equal(imgReq.json.model, "nano-banana-edit");
+      assert.equal(imgReq.json.size, "auto");
       assert.ok(imgReq.json.prompt.includes("vintage 1970s film photograph"),
         "the Style input from the documented command must reach the edit request");
       // The @-attached Photo must ride along as an inline data URL of the fixture bytes.
@@ -180,7 +182,7 @@ const SKILLS = [
       // Vision + poet share one endpoint — answer by model id.
       srv.script("POST /api/v1/chat/completions", (req) => {
         const content = req.json.model === "gemini-2.5-flash-lite" ? DESCRIPTION
-          : req.json.model === "zai-org/glm-5.2" ? POEM : null;
+          : req.json.model === "z-ai/glm-5.3-flash" ? POEM : null;
         assert.ok(content, "unexpected chat model: " + req.json.model);
         return { json: { choices: [{ message: { content } }], x_nanogpt_pricing: { costUsd: 0.001 } } };
       });
@@ -259,7 +261,7 @@ const SKILLS = [
       // Describer + judge share one endpoint — answer by model id.
       srv.script("POST /api/v1/chat/completions", (req) => {
         const content = req.json.model === "openai/gpt-5.4-mini" ? PAGE_DESC
-          : req.json.model === "zai-org/glm-5.2" ? VERDICT_JSON : null;
+          : req.json.model === "z-ai/glm-5.3-flash" ? VERDICT_JSON : null;
         assert.ok(content, "unexpected chat model: " + req.json.model);
         return { json: { choices: [{ message: { content } }], x_nanogpt_pricing: { costUsd: 0.002 } } };
       });
@@ -297,7 +299,8 @@ const SKILLS = [
         "the default Style guide must ride along in the brief");
       const imgReq = srv.of("POST /v1/images/generations")[0];
       assert.ok(imgReq, "run must call the image endpoint");
-      assert.equal(imgReq.json.model, "nano-banana-2-lite");
+      assert.equal(imgReq.json.model, "nano-banana-2-fast");
+      assert.equal(imgReq.json.size, "2k");
       assert.equal(imgReq.json.prompt, MOCKUP_PROMPT, "the LLM's prompt must be wired into the image request");
     },
   },
@@ -334,7 +337,7 @@ const SKILLS = [
     script(srv) {
       // Art director (llm) and alt-text (vision) share the chat endpoint; the card render is a plain image generation.
       srv.script("POST /api/v1/chat/completions", (req) => {
-        if (req.json.model === "zai-org/glm-5.2")
+        if (req.json.model === "z-ai/glm-5.3-flash")
           return { json: { choices: [{ message: { content: SCENE } }], x_nanogpt_pricing: { costUsd: 0.001 } } };
         if (req.json.model === "moonshotai/kimi-k3")
           return { json: { choices: [{ message: { content: OG_ALT } }], x_nanogpt_pricing: { costUsd: 0.001 } } };
@@ -346,13 +349,14 @@ const SKILLS = [
     },
     verify(srv) {
       const byModel = (m) => srv.of("POST /api/v1/chat/completions").filter((r) => r.json.model === m);
-      const artReq = byModel("zai-org/glm-5.2")[0];
+      const artReq = byModel("z-ai/glm-5.3-flash")[0];
       assert.ok(artReq, "run must call the art-director LLM");
       assert.ok(JSON.stringify(artReq.json.messages).includes("v2.3.0"),
         "the Post input from the documented command must reach the art director");
       const imgReq = srv.of("POST /v1/images/generations")[0];
       assert.ok(imgReq, "run must call the image endpoint");
-      assert.equal(imgReq.json.model, "nano-banana-2-lite");
+      assert.equal(imgReq.json.model, "meta/muse-image/text-to-image");
+      assert.equal(imgReq.json.size, "3:2");
       assert.ok(String(imgReq.json.prompt).includes(SCENE),
         "the art director's prompt must reach the image model");
       const visReq = byModel("moonshotai/kimi-k3")[0];

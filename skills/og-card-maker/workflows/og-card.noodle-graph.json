@@ -2,86 +2,100 @@
   "v": 1,
   "nodes": [
     {
+      "id": "start",
+      "type": "comment",
+      "name": "Start here",
+      "x": 40,
+      "y": -320,
+      "w": 350,
+      "fields": {
+        "text": "Paste a headline and a short summary into Post. Try a story about a library staying open late. Check the 1200 × 630 crop in Hero, then compare AltText with what you can see."
+      }
+    },
+    {
       "id": "n1",
       "type": "text",
       "name": "Post",
       "x": 40,
-      "y": 60,
+      "y": 30,
       "fields": {
         "text": ""
       },
-      "w": 220
+      "w": 310
     },
     {
       "id": "n2",
       "type": "text",
       "name": "Style",
       "x": 40,
-      "y": 260,
+      "y": 510,
       "fields": {
         "text": "HOUSE STYLE (locked): flat duotone illustration, deep indigo + warm coral, generous negative space, single centered subject, subtle grain, no photorealism, no stock-art gloss."
       },
-      "w": 220
+      "w": 310
     },
     {
       "id": "n3",
       "type": "join",
-      "x": 320,
-      "y": 160,
+      "x": 455,
+      "y": 30,
       "fields": {
         "sep": "\n\n"
       },
-      "w": 160
+      "w": 310,
+      "name": "Post and style"
     },
     {
       "id": "n4",
       "type": "llm",
-      "x": 540,
-      "y": 120,
+      "x": 870,
+      "y": 30,
       "fields": {
-        "model": "zai-org/glm-5.2",
+        "model": "z-ai/glm-5.3-flash",
         "system": "You art-direct one social card. From the content and the HOUSE STYLE, write ONE disciplined image prompt, composed for a wide 1200x630 landscape crop with the subject centered: a single concrete visual metaphor for the content, rendered strictly in the house style. If the content is a release (starts with a version tag), the prompt MUST instruct that the literal version string, e.g. 'v2.3.0', appears as short bold text in the image. Reply with the prompt only."
       },
-      "w": 250,
+      "w": 310,
       "sizes": {
         "system": 120
-      }
+      },
+      "name": "System prompt"
     },
     {
       "id": "n5",
       "type": "image",
-      "x": 840,
-      "y": 120,
+      "x": 1285,
+      "y": 30,
       "fields": {
-        "model": "nano-banana-2-lite",
-        "size": "1536x1024"
+        "model": "meta/muse-image/text-to-image",
+        "size": "3:2"
       },
-      "w": 250
+      "w": 310,
+      "name": "Draw the card"
     },
     {
       "id": "n6",
       "type": "resize",
       "name": "Hero",
-      "x": 1140,
-      "y": 60,
+      "x": 1700,
+      "y": 30,
       "fields": {
         "mode": "fill",
         "width": "1200",
         "height": "630"
       },
-      "w": 220
+      "w": 310
     },
     {
       "id": "n7",
       "type": "vision",
       "name": "AltText",
-      "x": 1140,
-      "y": 280,
+      "x": 1700,
+      "y": 510,
       "fields": {
         "model": "moonshotai/kimi-k3",
         "q": "Write alt text for this image as a blog hero: one sentence, factual, describe what is actually visible including any rendered text or version numbers. No 'image of'. Reply with the alt text only."
       },
-      "w": 250
+      "w": 310
     }
   ],
   "links": [
