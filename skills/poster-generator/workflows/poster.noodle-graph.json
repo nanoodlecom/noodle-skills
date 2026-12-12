@@ -2,49 +2,85 @@
   "v": 1,
   "nodes": [
     {
+      "id": "start",
+      "type": "comment",
+      "name": "Start here",
+      "x": 40,
+      "y": -320,
+      "w": 350,
+      "fields": {
+        "text": "Replace the ramen shop in Idea with a place you know. Change the setting or the weather and see which details carry through to the poster."
+      }
+    },
+    {
       "id": "n1",
       "type": "text",
       "name": "Idea",
-      "x": 60,
-      "y": 130,
+      "x": 40,
+      "y": 30,
       "fields": {
         "text": "a cozy ramen shop on a rainy night"
       },
-      "w": 220
+      "w": 310
     },
     {
       "id": "n2",
       "type": "llm",
-      "x": 340,
-      "y": 70,
+      "x": 455,
+      "y": 30,
       "fields": {
-        "model": "zai-org/glm-5.2",
+        "model": "z-ai/glm-5.3-flash",
         "system": "You write image prompts. Turn the idea into one vivid, detailed image prompt — scene, lighting, mood, style. Reply with the prompt only."
       },
-      "w": 250,
+      "w": 310,
       "sizes": {
         "system": 120
-      }
+      },
+      "name": "System prompt"
     },
     {
       "id": "n3",
       "type": "image",
       "name": "Poster",
-      "x": 650,
-      "y": 100,
+      "x": 870,
+      "y": 30,
       "fields": {
-        "model": "nano-banana-2-lite",
-        "size": "1024x1024",
+        "model": "nano-banana-2-fast",
+        "size": "2k",
         "variations": "1"
       },
-      "w": 250
+      "w": 310
     }
   ],
   "links": [
-    { "id": "l1", "from": { "node": "n1", "port": "text" }, "to": { "node": "n2", "port": "prompt" } },
-    { "id": "l2", "from": { "node": "n2", "port": "text" }, "to": { "node": "n3", "port": "prompt" } }
+    {
+      "id": "l1",
+      "from": {
+        "node": "n1",
+        "port": "text"
+      },
+      "to": {
+        "node": "n2",
+        "port": "prompt"
+      }
+    },
+    {
+      "id": "l2",
+      "from": {
+        "node": "n2",
+        "port": "text"
+      },
+      "to": {
+        "node": "n3",
+        "port": "prompt"
+      }
+    }
   ],
   "nid": 4,
   "lid": 3,
-  "view": { "panX": 40, "panY": 60, "scale": 1 }
+  "view": {
+    "panX": 40,
+    "panY": 60,
+    "scale": 1
+  }
 }

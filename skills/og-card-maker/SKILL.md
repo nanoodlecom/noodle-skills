@@ -9,8 +9,8 @@ Runs the bundled nanoodle workflow `workflows/og-card.noodle-graph.json` against
 NanoGPT API in four stages: the content (`Post`) and a locked art direction (`Style`) are
 joined into a briefing; an LLM art-director writes one disciplined image prompt composed
 for a wide landscape crop (for releases, the literal version string must appear as
-rendered text); an image model (`nano-banana-2-lite`) paints the card — check the
-`AltText` output to confirm any literal text rendered correctly; then the image fans out
+rendered text); an image model (`meta/muse-image/text-to-image`) paints the card — check the
+visible lettering against the original post; then the image fans out
 to a local resize (`Hero`, exactly
 1200×630 — the OG spec) and a vision model that writes alt text (`AltText`) from the actual
 pixels — if the render botched something, the alt text says what is really there. Requires
@@ -74,8 +74,8 @@ mkdir -p ~/noodles && cp workflows/og-card.noodle-graph.json ~/noodles/og-card.j
 claude mcp add nanoodle -- npx nanoodle-mcp --graphs ~/noodles --out ~/noodle-out
 ```
 
-## Cost
+## Cost and review
 
-Each run costs about **$0.05** in NanoGPT credit (the image generation is ~$0.04; the
-LLM and vision steps are a cent or less combined). The resize is local and free. Runs
-spend real credit — tell the user before regenerating repeatedly.
+The 3:2 Muse image was listed at $0.011 on 12 December 2026. Text and vision
+requests add to that amount. Check current prices before a run. Read the
+rendered text and version number yourself. A caption can miss a typo.

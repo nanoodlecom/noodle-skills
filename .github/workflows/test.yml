@@ -19,4 +19,10 @@ jobs:
       # offline tests only — the nanoodle devDependency runs `inspect` locally;
       # no network calls and no API keys are needed here.
       - run: npm ci
+      - name: Install codecs for the local sprite example
+        if: matrix.node == '24.22.3'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          echo 'REQUIRE_FFMPEG=1' >> "$GITHUB_ENV"
       - run: npm test

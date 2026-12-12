@@ -51,7 +51,8 @@ npx nanoodle inspect workflows/photo-restyler.noodle-graph.json
   **Use the path the CLI prints on the `Restyled:` line**; do not hard-code `.png`.
 - With `--json`, the path is in `outputs.Restyled`.
 
-## Cost
+## Cost and review
 
-Each run costs about **$0.04** in NanoGPT credit (one `nano-banana-2-lite` edit). Runs
-spend real credit — tell the user before running repeatedly.
+NanoGPT listed `nano-banana-edit` at $0.039 per edit on 12 December 2026.
+Check the current rate before running. Compare the faces and layout with
+the original before using the result.

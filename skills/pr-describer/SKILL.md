@@ -90,6 +90,6 @@ claude mcp add nanoodle -- npx nanoodle-mcp --graphs ~/noodles
 
 ## Cost
 
-Each run costs about **$0.01** in NanoGPT credit (three `zai-org/glm-5.2` calls; scales
-with diff size). Pure text, pennies per call — but runs spend real credit, so mention cost
-before batch-processing a backlog of PRs.
+Three `z-ai/glm-5.3-flash` calls read and revise the description. The cost
+depends on the size of the diff and the responses. Check for sensitive
+content before sending the diff and report the actual charge after the run.

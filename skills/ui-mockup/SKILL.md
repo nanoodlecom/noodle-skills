@@ -74,9 +74,9 @@ mkdir -p ~/noodles && cp workflows/ui-mockup.noodle-graph.json ~/noodles/render-
 claude mcp add nanoodle -- npx nanoodle-mcp --graphs ~/noodles --out ~/noodle-out
 ```
 
-## Cost
+## Cost and review
 
-Each run costs about **$0.04** in NanoGPT credit (the image step, `nano-banana-2-lite`,
-dominates; the prompt-writing LLM is a fraction of a cent). This is a napkin sketch, not
-marketing art — one fast, cheap render per question. Runs spend real credit — tell the user
-before running repeatedly.
+NanoGPT listed `nano-banana-2-fast` at $0.045 for one 2K image on 12 December
+2026. The prompt writer adds a variable text charge. Check the current price
+before running and report the actual cost from the result. Inspect any lettering
+and compare the image with the original brief before presenting it.

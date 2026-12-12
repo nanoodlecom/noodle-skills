@@ -2,50 +2,89 @@
   "v": 1,
   "nodes": [
     {
+      "id": "start",
+      "type": "comment",
+      "name": "Start here",
+      "x": 40,
+      "y": -320,
+      "w": 350,
+      "fields": {
+        "text": "Write one short shot in Tagline. Try a skier crossing a snowy ridge. Watch the five-second clip and check that the camera follows the skier throughout."
+      }
+    },
+    {
       "id": "n1",
       "type": "text",
       "name": "Tagline",
-      "x": 60,
-      "y": 120,
+      "x": 40,
+      "y": 30,
       "fields": {
         "text": "a slow cinematic drone shot over a misty mountain valley at sunrise"
       },
-      "w": 220
+      "w": 310
     },
     {
       "id": "n2",
       "type": "llm",
       "name": "Shot writer",
-      "x": 340,
-      "y": 80,
+      "x": 455,
+      "y": 30,
       "fields": {
-        "model": "zai-org/glm-5.2",
+        "model": "z-ai/glm-5.3-flash",
         "system": "You write video prompts. Turn the one-liner into a single vivid shot description — subject, camera move, lighting, mood. One paragraph, reply with the prompt only."
       },
-      "w": 250,
-      "sizes": { "system": 120 }
+      "w": 310,
+      "sizes": {
+        "system": 120
+      }
     },
     {
       "id": "n3",
       "type": "tvideo",
       "name": "Teaser",
-      "x": 650,
-      "y": 110,
+      "x": 870,
+      "y": 30,
       "fields": {
         "model": "ltx-2-19b",
         "resolution": "480p",
-        "modelOpts": { "resolution": "480p" },
+        "modelOpts": {
+          "resolution": "480p"
+        },
         "aspect": "16:9",
         "duration": "5"
       },
-      "w": 250
+      "w": 310
     }
   ],
   "links": [
-    { "id": "l1", "from": { "node": "n1", "port": "text" }, "to": { "node": "n2", "port": "prompt" } },
-    { "id": "l2", "from": { "node": "n2", "port": "text" }, "to": { "node": "n3", "port": "prompt" } }
+    {
+      "id": "l1",
+      "from": {
+        "node": "n1",
+        "port": "text"
+      },
+      "to": {
+        "node": "n2",
+        "port": "prompt"
+      }
+    },
+    {
+      "id": "l2",
+      "from": {
+        "node": "n2",
+        "port": "text"
+      },
+      "to": {
+        "node": "n3",
+        "port": "prompt"
+      }
+    }
   ],
   "nid": 4,
   "lid": 3,
-  "view": { "panX": 40, "panY": 60, "scale": 1 }
+  "view": {
+    "panX": 40,
+    "panY": 60,
+    "scale": 1
+  }
 }
