@@ -64,24 +64,28 @@ replaced; use a fresh destination for each revision.
 
 ## Preview playback and input
 
-Initialization: loading atlas JSON → loading/decoding image → ready/render loop, or visible
-error with serving guidance. Ready state combines action (idle/walk/attack/jump), frame,
-elapsed time, paused/scrubbed state, playback speed, position, facing, and held movement keys.
-Action selection resets timing; pause/scrub hold a frame; looping actions wrap; attack/jump
-play once then choose walk only if movement is held, otherwise idle. Jump is a pose preview;
-world gravity, hitboxes and game victory/defeat/restart belong to the consuming game.
+The preview reads the atlas data, decodes the sheet and displays the first pose.
+A loading failure shows the error and how to serve the directory. With reduced
+motion enabled the first pose stays still until the reader chooses to play.
 
-Previously blur cleared held keys but left the action as walk, and hidden-tab recovery did
-not release held keys. Fixed blur/visibility transitions clear movement and return a
-keyboard-driven walk to idle. An in-progress attack still completes before returning to idle.
-Explicitly selected walk playback continues to loop when no keyboard movement was active.
+- Choosing an action resets its clock. When paused, selecting an action shows
+  its first frame. Selecting a frame pauses there and shows its filename.
+- Idle and Walk repeat. Attack and Jump play once. They finish on Walk while a
+  movement key is held and on Idle otherwise. The game supplies jump height.
+- Only the focused canvas handles movement and attack keys. Releasing the
+  last held direction or losing focus stops a keyboard walk. A walk selected
+  with the button keeps playing when Tab or a slider key is released.
+- Changing direction updates both the drawing and the mirror control. A
+  narrower canvas keeps the character in view on a phone.
 
 ## CI and distribution lifecycle
 
-`test.yml`: push to main / PR → install the lockfile → offline tests on Node 22.23.4,
-24.22.1, 26.12.1 → pass/fail. `latest-executor.yml`: schedule/manual/path change → install
-lockfile → compare latest → install latest without changing the lockfile → test → on failure
-find an open compatibility issue, comment if present, create otherwise. It does not publish
+On pushes to main and pull requests, `test.yml` installs the lockfile and runs
+the offline tests on Node 22.23.5, 24.22.3 and 26.13.1.
+`latest-executor.yml` runs on a schedule, by request and on changes to its own file.
+It compares the locked version with the latest published one, then tests the
+newer package without editing the lockfile. On failure, it comments on an open
+compatibility issue or creates one. It does not publish
 packages or deploy services. The issue remains open for human resolution; weekly success
 alone does not prove its earlier cause was fixed. Concurrent runs can race the find/create issue transition and open duplicate issues.
 A workflow-level serialization fix was prepared, but GitHub rejected the branch push:
@@ -94,9 +98,9 @@ the reference/parts dependency), and a coverage assertion so new skill folders c
 silently omitted again. New rig and preview suites cover the transitions described above.
 
 The local mock server transitions from unbound → listening on an ephemeral loopback port
-→ scripted request/response recording → close. Test fixtures are removed after use. The
-character command runs in a copied temporary skill directory so its `run.json` redirection
-cannot overwrite a developer’s saved generation summary. Mock HTTP callbacks and codec
+→ scripted request/response recording → close. Test fixtures are removed after use. Each playbook runs in its own temporary directory with a copy of its instructions
+and workflows. Its output directories and `run.json` stay there. The temporary
+directory links to the installed dependencies so `npx` uses the version under test. Mock HTTP callbacks and codec
 fixtures are test-only; they do not proxy real provider traffic.
 
 GitHub inspection found no open PRs, no releases, no deployments, and no Pages hosting.

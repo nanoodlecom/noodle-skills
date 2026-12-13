@@ -8,9 +8,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, cpSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, cpSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { delimiter, join, resolve } from "node:path";
+import { delimiter, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { Workflow } from "nanoodle";
@@ -25,6 +25,9 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 // Fixture image standing in for the user's file behind `@/path/to/…` placeholders.
 // Named .jpg like the docs' examples → mediaFromFile derives image/jpeg from the extension.
 const fixtureDir = mkdtempSync(join(tmpdir(), "noodle-skills-test-"));
+// npx searches parent directories for a local install before consulting
+// its cache. Preserve that lookup in the isolated copy of the playbooks.
+symlinkSync(join(root, "node_modules"), join(fixtureDir, "node_modules"), "junction");
 const FIXTURE_JPG = join(fixtureDir, "fixture.jpg");
 writeFileSync(FIXTURE_JPG, Buffer.from(PNG_B64, "base64"));
 // Text fixture standing in for `@/tmp/….txt` placeholders (the CLI reads .txt as text).
@@ -367,17 +370,51 @@ const SKILLS = [
   },
 ];
 
+test("npx in a copied skill uses the same version as the interface tests", async () => {
+  const cwd = mkdtempSync(join(fixtureDir, "version-"));
+  const installed = JSON.parse(readFileSync(join(root, "node_modules/nanoodle/package.json"), "utf8"));
+  const { stdout } = await run("npx", ["--offline", "nanoodle", "--version"], { cwd });
+  assert.equal(stdout.trim(), "nanoodle " + installed.version);
+});
+
+test("the three README commands work from the same checkout root", async (t) => {
+  const readme = readFileSync(join(root, "README.md"), "utf8");
+  const commands = [...readme.matchAll(/```sh\n(npx nanoodle [\s\S]*?)```/g)]
+    .map(m => m[1].trim().replace(/ \\\n\s+/g, " "));
+  assert.equal(commands.length, 3);
+  const srv = await startMockServer();
+  t.after(() => srv.close());
+  SKILLS.find(s => s.key === "Poster").script(srv);
+  const cwd = mkdtempSync(join(fixtureDir, "readme-"));
+  const cli = join(root, "node_modules/nanoodle/bin/nanoodle.mjs");
+  const env = { ...process.env, NANOGPT_API_KEY: "test-key", NANOGPT_BASE_URL: srv.url };
+  for (const [i, key] of ["Poster", "Jingle"].entries()) {
+    const [, graph] = commands[i].match(/^npx nanoodle inspect (skills\/[\w-]+\/workflows\/[\w-]+\.noodle-graph\.json)$/);
+    cpSync(join(root, graph), join(cwd, graph));
+    const { stdout } = await run(process.execPath, [cli, "inspect", graph], { cwd, env });
+    assert.ok(stdout.includes('"' + key + '"'));
+  }
+  // Pass the documented arguments directly. No shell evaluation of the README.
+  const [, graph, idea, out] = commands[2].match(/^npx nanoodle run (skills\/poster-generator\/workflows\/poster\.noodle-graph\.json) --input "Idea=([^"]+)" --out (\.\/poster-out)$/);
+  const { stdout } = await run(process.execPath, [cli, "run", graph, "--input", "Idea=" + idea, "--out", out], { cwd, env });
+  assert.ok(JSON.stringify(srv.of("POST /api/v1/chat/completions")[0].json.messages).includes(idea));
+  const summary = JSON.parse(stdout);
+  assert.deepEqual(summary.errors, []);
+  const file = resolve(cwd, summary.outputs.Poster);
+  assert.ok(file.startsWith(resolve(cwd, out) + sep));
+  assert.equal(readFileSync(file).toString("base64"), PNG_B64);
+});
+
 for (const s of SKILLS) {
-  // The character playbook redirects to run.json. Run its copied skill in the
-  // fixture workspace so tests never overwrite a developer's saved paid run.
-  const skillDir = s.summaryFile ? mkdtempSync(join(fixtureDir, "skill-")) : join(root, s.dir);
-  if (s.summaryFile) cpSync(join(root, s.dir), skillDir, {recursive: true});
+  // Copy only test inputs. A reader may already have real results in
+  // poster-out, jingle-out, run.json, etc. Never write or clean up there.
+  const skillDir = mkdtempSync(join(fixtureDir, "skill-"));
+  cpSync(join(root, s.dir, "SKILL.md"), join(skillDir, "SKILL.md"));
+  cpSync(join(root, s.dir, "workflows"), join(skillDir, "workflows"), { recursive: true });
 
   test(`${s.dir} SKILL.md run command works verbatim against a stub API`, async (t) => {
     const srv = await startMockServer();
     t.after(() => srv.close());
-    if (s.summaryFile) t.after(() => rmSync(join(skillDir, s.summaryFile), { force: true }));
-    if (s.outDir) t.after(() => rmSync(join(skillDir, s.outDir), { recursive: true, force: true }));
     s.script(srv);
 
     let cmd = documentedRunCommand(skillDir);
@@ -402,6 +439,7 @@ for (const s of SKILLS) {
       env: {
         ...process.env,
         PATH: resolve(root, "node_modules", ".bin") + delimiter + process.env.PATH,
+        npm_config_offline: "true",
         NANOGPT_API_KEY: "test-key",
         NANOGPT_BASE_URL: srv.url,
       },

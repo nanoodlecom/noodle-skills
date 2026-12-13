@@ -24,9 +24,14 @@ node scripts/rig.mjs examples/courier-fox/run.json ./fox-pack
 python3 -m http.server 8080 --bind 127.0.0.1 --directory ./fox-pack
 ```
 
-Open [the preview](http://127.0.0.1:8080/preview.html). Use the arrow keys to
-walk, Space to attack and the frame control to inspect foot placement. Stop
-the server with Ctrl+C. Use a new output folder for another build.
+Open [the preview](http://127.0.0.1:8080/preview.html).
+
+1. Choose **Walk**. If the preview starts paused, choose **Play**. Watch one foot against the ground line through a full cycle. Look for sliding or a gap under the foot.
+2. Select **Frame 3**, then **Frame 7**. Selecting a frame pauses the preview and shows its filename. Watch the brown glove on the arm closest to you. It swings from in front of the fox to behind it.
+3. While paused, choose **Jump poses**. Compare the crouch, lift and landing. The game supplies the height of the jump.
+4. Choose **Mirror left**. The fox now looks left. The shoulder strap slopes the other way. To move the fox, focus the preview by clicking it or pressing Tab until it has an outline. Use the left and right arrows to walk and Space to attack.
+
+Stop the server with Ctrl+C. Use a new output folder for another build.
 
 Compare the [reference](examples/courier-fox/reference.jpg) with the
 [parts](examples/courier-fox/parts.webp) from [Nano Maxi’s original run](https://subnano.ai/@nano_maxi/a-game-hero-for-24-cents-of-nano-tail-sold-separately-nanoodles-character-sprites).
@@ -100,7 +105,9 @@ The eight jump poses cover anticipation, rise, apex, fall and landing; `animatio
 
 ## Worked example: Iron Verdict
 
-[Play the finished prototype](https://nanoodle.com/examples/iron-verdict/) · [Download its game code and assets](https://nanoodle.com/examples/iron-verdict/iron-verdict.zip). First-party example built with this skill and a coding agent.
+[Inspect the knight’s frames](https://nanoodle.com/examples/iron-verdict/assets/preview) · [Play the prototype](https://nanoodle.com/examples/iron-verdict/) · [Download the original code and assets](https://nanoodle.com/examples/iron-verdict/iron-verdict.zip)
+
+Choose **Walk**, then choose frames 3 and 7. Watch the nearer gold glove change sides. In the game, the same drawings also move across the stage.
 
 Goal: “Create a furnace knight, then build a harsh side-view arena fighter around its animations. Make jumps heavy and hits readable through hit-stop, knockback and impact effects. Include victory, defeat and restart.”
 
