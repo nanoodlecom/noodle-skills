@@ -1,37 +1,32 @@
 # noodle-skills
 
-**Ready-to-install agent skills, each wrapping a [nanoodle](https://nanoodle.com) visual AI
-workflow.** Drop a folder into your agent's skills directory and Claude Code (or any agent
-that reads markdown playbooks and runs shell commands) can generate posters, restyle photos,
-sing jingles, narrate poems, and render video teasers — plus a coding-agent toolbelt: write
-alt text from real pixels, judge screenshots against a spec, mock up UI screens, draft
-self-audited PR descriptions, and mint OG cards — headless, on your own
-[NanoGPT](https://nano-gpt.com) key.
+Give an agent one of eleven ready-made [Nanoodle](https://nanoodle.com/)
+workflows. Each folder contains a guide (`SKILL.md`) and an editable
+workflow file. The guide tells the agent what to ask for, how to run the
+file and what to check in the result.
 
-Most skills are two files: a `SKILL.md` playbook and a `workflows/*.noodle-graph.json`
-saved from the nanoodle editor. The `nanoodle` CLI (`npx nanoodle`) executes the graph; the
-agent supplies the inputs and hands back the outputs.
+**Start for free.** [Compare the knight’s poses](https://nanoodle.com/examples/iron-verdict/assets/preview)
+in your browser or [make the courier fox walk](skills/character-sprites/SKILL.md#try-a-saved-character-first)
+from saved pictures. Try **Walk** and compare frames 3 and 7. Which way
+does the nearer glove swing?
 
-> **Which repo do I want?** These are **prebuilt** skills — each one runs a single
-> ready-made workflow. Want one skill that teaches your agent to *design and run arbitrary
-> graphs* instead? That's [nanoodle-skill](https://github.com/nanoodlecom/nanoodle-skill).
-> Agent speaks MCP rather than skills? Use
-> [nanoodle-mcp](https://github.com/nanoodlecom/nanoodle-mcp).
-
-Opening a file or inspecting a graph makes no model requests. Each skill
-below uses NanoGPT credit when it runs. Review the inputs and prices first.
+You can open and inspect the workflows without a key. A run that calls
+models sends inputs to providers and uses your NanoGPT balance. Review
+the text, files and prices first.
 
 ## Try a poster
 
-From a checkout of this repository, inspect the workflow without a key.
+Run this command in the root of this repository. The first use of
+`npx` may download the Nanoodle command-line tool.
 
-```bash
+```sh
 npx nanoodle inspect skills/poster-generator/workflows/poster.noodle-graph.json
 ```
 
-Find `Idea` and `Poster` in the output. [The poster guide](skills/poster-generator/SKILL.md)
-shows the paid command. Change the location or time of day, then check that
-the image reflects your brief.
+Find `Idea` in the inputs and `Poster` in the outputs. The middle step
+turns the idea into instructions for the image model. [Open the guide](skills/poster-generator/SKILL.md)
+to see the command and examples. To check a poster, look at the location,
+time of day and the spelling of any signs.
 
 ## Choose a skill
 
@@ -54,39 +49,45 @@ return for a run. A missing price can leave the total incomplete.
 
 ## Install
 
-A skill is a plain directory — installing is copying (or symlinking) it:
+The commands below use a checkout of this repository. You can use the
+workflows directly or copy a skill folder into your agent’s skills directory.
+For example, to make the poster skill available to Claude Code for your
+user account, run these commands from the repository root.
 
 ```sh
-# Claude Code, user-level
-cp -r skills/poster-generator ~/.claude/skills/poster-generator
-
-# Claude Code, project-level
-cp -r skills/poster-generator <your-project>/.claude/skills/poster-generator
+mkdir -p ~/.claude/skills
+cp -R skills/poster-generator ~/.claude/skills/
 ```
 
-Other agents only need the folder somewhere they can read `SKILL.md` and run commands
-(`~/.agents/skills/`, `~/.grok/skills/`, …).
+For a single project, copy that same folder into `.claude/skills/` in
+the project. Keep `SKILL.md` and its `workflows/` folder together. Copy
+the whole directory again to pick up a newer version.
 
-Requirements at run time: Node.js 22.23.5+, 24.22.3+, or 26.13.1+ and a NanoGPT API key in `NANOGPT_API_KEY` (or a
-`.env` file passed via `--env-file`). `npx nanoodle` fetches the executor on first use —
-nothing else to install. The offline suite tests the pinned **nanoodle 0.8.x** executor
-and the latest published release; this repo's devDependency retains the 0.8.x range.
+- Use Node.js 22.23.5 or later in the 22 series, 24.22.3 or later in the 24 series, or 26.13.1 and up.
+- Set `NANOGPT_API_KEY` in the environment for model calls. The CLI also accepts a private file with `--env-file`. Keep credentials out of prompts and workflow files.
+- To build local character poses, the [character guide](skills/character-sprites/SKILL.md) also uses FFmpeg, ffprobe and a local web server.
+
+To let an agent design its own workflows, see [nanoodle-skill](https://github.com/nanoodlecom/nanoodle-skill).
+For an agent that uses MCP, see [nanoodle-mcp](https://github.com/nanoodlecom/nanoodle-mcp).
 
 ## Try one from this repo
 
-```sh
-export NANOGPT_API_KEY=...        # spends from this balance
-cd skills/poster-generator
-npx nanoodle run workflows/poster.noodle-graph.json \
-  --input "Idea=a synthwave night market on the moon" \
-  --out ./poster-out
-```
-
-Inspect any workflow's interface offline (no key, no network):
+From the repository root, inspect a jingle without spending credit.
 
 ```sh
 npx nanoodle inspect skills/jingle-maker/workflows/jingle.noodle-graph.json
 ```
+
+To generate the poster from the earlier exercise, set your API key and
+run the following **paid** command from the same directory.
+
+```sh
+npx nanoodle run skills/poster-generator/workflows/poster.noodle-graph.json \
+  --input "Idea=a synthwave night market on the moon" \
+  --out ./poster-out
+```
+
+Open the image in `poster-out`. Can you see both the market and the lunar setting?
 
 ## Recovering a run
 
@@ -105,71 +106,55 @@ playback, persistence, concurrency and recovery transitions, including test boun
 
 ## Design your own
 
-These eleven are templates, not a ceiling. The recipe is five steps:
+1. Connect the steps in the [editor](https://nanoodle.com/) and name the inputs and results. Choose **Save** to download the JSON.
+2. Put the file in `your-skill/workflows/`.
+3. Run `npx nanoodle inspect` followed by the path to the file. Copy the input and output names into your guide.
+4. Write the exact run command in `SKILL.md`. Give the reader a way to judge success.
 
-1. Build and test a workflow visually at [nanoodle.com](https://nanoodle.com) (runs in your
-   browser on your own key), then press 💾 Save to download the `noodle-graph.json`.
-2. **Name your nodes** in the editor — custom node names become the `--input` keys and
-   output filenames. A node's name becomes the key of its single input, and that includes
-   the case where the only unwired input left is the optional system prompt. So a node
-   named `Poet` whose prompt arrives over a wire takes `--input "Poet=…"`, not
-   `--input "System prompt=…"`. Leave the node unnamed and the key stays the generic label
-   (`System prompt`) — the substitution needs a name to substitute. If a named node is also
-   a sink, its name is both the input key and the output key; inputs and outputs are
-   separate namespaces, so that is legal.
-3. Drop the file into `your-skill/workflows/`.
-4. `npx nanoodle inspect` it and check the derived keys.
-5. Write `SKILL.md` documenting the exact run command.
+A step with a single exposed input uses the step name for that input. For
+example, when a wire supplies the main prompt to a step named `Poet`, its
+only editable input can be the system prompt. Use the name that inspect
+shows, such as `--input "Poet=Write in couplets"`. Leaving the step unnamed
+keeps the default input label.
 
-The full guide lives in the nanoodle-js repo:
-[docs/agent-skills.md](https://github.com/nanoodlecom/nanoodle-js/blob/main/docs/agent-skills.md).
+One step can have an input and a result called `Verdict`. The input sets
+the role of the reviewer. The result contains the review. See the
+[worked example](skills/visual-judge/SKILL.md) and the
+[guide to writing skills](https://github.com/nanoodlecom/nanoodle-js/blob/main/docs/agent-skills.md).
 
 ## Tests
 
 ```sh
-npm install
+npm ci
 npm test
 ```
 
-Tests are fully offline and spend nothing: they verify each graph's derived input/output
-keys against its SKILL.md, that every model-bearing node pins a model, and they execute
-every playbook's documented run command verbatim against a local stub API. The suite runs
-against the pinned devDependency, nanoodle 0.8.x — the version installed by this repository’s lockfile. `npx nanoodle` can fetch a newer release.
+After installation, the tests run offline. They inspect all eleven workflows,
+compare the input and output tables with the files and exercise the model
+commands against a local server with simulated replies. They cover steps
+that reuse a name for both an input and a result. With FFmpeg and ffprobe
+installed, the courier example also builds all 32 poses from saved artwork.
+Set `REQUIRE_FFMPEG=1` to fail the test if those tools are missing.
 
-Two guards have no hardcoded expectation. For every skill they derive the keys from that
-skill's own graph with the installed library, then assert that the `## Inputs` table lists
-exactly the derived input keys, that the `## Outputs` section names exactly the derived
-output keys, and that every `--input "<Key>=` the playbook types is a derived key.
-
-The scope of those guards, stated plainly: they read the **installed** library, and `npm ci`
-installs the pinned range. A key rename in a *newer* published release stays invisible to a
-commit here until somebody moves the pin — so the pinned suite alone would not have caught
-the last break either. A second workflow,
-[`.github/workflows/latest-executor.yml`](.github/workflows/latest-executor.yml), closes
-that gap: weekly it installs `nanoodle@latest` over the pin and runs the same suite. A
-published rename fails that job, which is still before a user's run, because every playbook
-tells the agent to run `npx nanoodle` — that is, latest.
-
-Two workflows have an input key equal to an output key, because both come from one node's
-name (`Verdict` in visual-judge, `Final PR body` in pr-describer). A separate test proves
-what that does: the input half sets that node's system prompt, the output half still carries
-its result, and nothing becomes ambiguous.
+The lockfile installs Nanoodle 0.8.0. The [weekly compatibility check](.github/workflows/latest-executor.yml)
+runs the same tests against the latest published package. Check which
+version you have with `npx nanoodle --version` if the names differ.
 
 ## Limitations
 
-- Runs bill your NanoGPT balance — there is no dry-run mode beyond `inspect`.
-- Model ids are pinned to catalog entries that existed when this repo was last updated;
-  NanoGPT occasionally renames or retires models. If a run fails with a model error, pick a
-  replacement with `--set "<nodeId>.model=<id>"` or re-save the graph in the editor.
-- Output quality is the model's, not the workflow's — rerun or tweak the prompts/system
-  inputs for better takes.
-- Media generation is not instant: music and video runs can take minutes. Don't kill the
-  process early.
+- Model IDs and availability can change. If a model has been retired, pick a replacement in the editor and save the file again. For a single run, use `--set` with the step ID and model, such as `--set "n3.model=MODEL_ID"`.
+- Image details, writing and timing vary between runs. Check the result before sharing it. Music and video can take several minutes.
+- A new run can incur another charge. Check whether an earlier job finished before trying again.
+
+## Character sprites
+
+The [character workflow](skills/character-sprites/SKILL.md) makes a reference
+picture and a sheet of separate parts. A local tool uses those parts to
+make eight poses each for standing, walking, attacking and jumping.
+[Iron Verdict](https://nanoodle.com/examples/iron-verdict/) shows what a
+coding agent built with them. The game code supplies movement, timing
+and the three rounds.
 
 ## License
 
 [MIT](LICENSE).
-
-## Character sprites: a playable skill outcome
-
-[character-sprites](skills/character-sprites/) generates matching character artwork, then uses a local rig to bake 32 transparent idle, walk, punch and jump frames. Requires Node.js, ffmpeg/ffprobe and a NanoGPT key for generating new artwork. [Play Iron Verdict](https://nanoodle.com/examples/iron-verdict/), a game a coding agent built using those assets. The graph supplies reference and parts; the skill builds animations; the agent writes gameplay. See the skill for run instructions and prototype limitations.
